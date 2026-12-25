@@ -1,0 +1,459 @@
+{
+ "id": "RLT-LASSO-001A",
+ "registered": "2026-12-24",
+ "status": "REGISTERED",
+ "verdict": null,
+ "pin": {
+  "commit": "221eed6f68db435a6336282cb78134ffa5bc0e6b",
+  "tree": "c012ccf08bf24f00f9efecdb793b482f0e1ae6c8",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "dependencies": {
+   "lentil": {
+    "url": "https://github.com/verse-lab/Lentil.git",
+    "commit": "9659a16e2b4e1c234644e2ac930733b3841d1aec",
+    "tree": "1aa14847c0de563733ea3bf7f5a8bbbb1a3152ac"
+   },
+   "batteries": {
+    "url": "https://github.com/leanprover-community/batteries",
+    "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "tree": "4e8e144160181b85e3c81c18afdb78a026a0b0dd"
+   },
+   "aesop": {
+    "url": "https://github.com/leanprover-community/aesop",
+    "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "tree": "5c6c19d2bb3ebb3782040a6c365c646e57b3ee54"
+   }
+  }
+ },
+ "routes": {
+  "R1": "modelCheckFairRoutedOfStep with edgeAtom true exactly on atoms that occur on an edge",
+  "R2": "modelCheckFair, only on systems without edge atoms",
+  "R3": "tgbaPipeline (phi.toNNF true)"
+ },
+ "harness": {
+  "state_type": "Nat",
+  "atom_type": "String",
+  "evaluators": [
+   "interpreter",
+   "native executable"
+  ],
+  "lean_files": "committed as .lean.txt; a .lean file would fail upstream's coverage check"
+ },
+ "corpus": {
+  "search_bound_edges": 6,
+  "sha256": "669613c16c9bbd15f0f72b1176be280d8db4aa6102dd159b9e03703f02f5b09c",
+  "expected": {
+   "B NONEMPTY": 134,
+   "B NO_VIOLATION_WITHIN_BOUND": 186,
+   "E EMPTY": 1670,
+   "E NONEMPTY": 1402,
+   "P EMPTY": 252,
+   "P NONEMPTY": 348
+  }
+ },
+ "budget": {
+  "status": "PROPOSED, not approved",
+  "workspace_gb": 10,
+  "min_memory_gib": 8,
+  "recommended_memory_gib": 16,
+  "build_timeout_s": 14400,
+  "case_timeout_s": 30,
+  "cases_total_timeout_s": 3600,
+  "total_timeout_s": 21600,
+  "concurrent_builds": 1
+ },
+ "checks": [
+  {
+   "id": "A01.1",
+   "mandatory": true,
+   "check": "fresh clone: commit and tree equal the pin; upstream main contains the pin; candidate differs only in plans/ and research/",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A01.2",
+   "mandatory": true,
+   "check": "resolved Lentil, Batteries, Aesop commits and trees equal the pins; lake-manifest.json unchanged after every step; lake update is never run",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A01.3",
+   "mandatory": true,
+   "check": "preflight and isolation: ordinary user, no network after dependency fetch, one build at a time, no build cache from elsewhere, free disk and memory recorded",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A01.4",
+   "mandatory": true,
+   "check": "python3 scripts/verify.py --coverage-only exits 0 with 127/127 Lean files",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A01.5",
+   "mandatory": true,
+   "check": "python3 scripts/verify.py --verbose exits 0; warnings and panics counted from the raw log, not from the script's closing lines",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A02.1",
+   "mandatory": true,
+   "check": "elaborated type, with all implicit and instance arguments, captured for the eight target theorems and compared with the reviewed source anchors",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A02.2",
+   "mandatory": true,
+   "check": "axiom names reported for each of the eight targets are within propext, Classical.choice, Quot.sound",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A02.3",
+   "mandatory": true,
+   "check": "the statements of those three axioms, as present in the environment, are printed and compared with the Lean 4.36.0 source",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A02.4",
+   "mandatory": false,
+   "check": "dependency assessment beyond axiom names. Registered in advance as UNRESOLVED (RV-DEV-017 unaccepted; RV-DEV-018 unimplemented, its table lists no 4.36.0)",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A02.5",
+   "mandatory": true,
+   "check": "for the harness's table-driven systems, Lean proves FiniteReach for all tables, and hsteps when edgeAtom marks every atom on an edge",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A02.6",
+   "mandatory": true,
+   "check": "contract table of REGISTRATION.md section 3 confirmed or corrected from the elaborated types",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A02.7",
+   "mandatory": true,
+   "check": "audit controls: a theorem resting on sorry and one resting on an added axiom are both flagged by the A02.2 procedure",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A03.1",
+   "mandatory": true,
+   "check": "families E and P on route R1: verdict equals the reference on all 3672 cases",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A03.2",
+   "mandatory": true,
+   "check": "family E on route R2: verdict equals the reference on all 3072 cases",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A03.3",
+   "mandatory": true,
+   "check": "family B on route R1: NONEMPTY where the search found a violation; elsewhere EMPTY is recorded as AGREES_WITHIN_BOUND, and NONEMPTY passes only if its witness validates",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A04.1",
+   "mandatory": true,
+   "check": "every NONEMPTY result of A03 and A05 with its premises met has a witness judged VALID_EDGE_UNIQUE or VALID_EDGE_CHOSEN; the two are counted apart; one INVALID is a FAIL, one INCONCLUSIVE leaves the check INCONCLUSIVE",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A05.1",
+   "mandatory": true,
+   "check": "C01 to C24 on R1, V1 on R1, and R2 for those without edge atoms: registered verdicts",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A05.2",
+   "mandatory": true,
+   "check": "C25: verdict NONEMPTY, witness reported as OUTSIDE_PREMISE and left out of A04.1",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A05.3",
+   "mandatory": true,
+   "check": "T01 to T12 on R3: registered SAT or UNSAT; witnesses are automaton states only, so their correspondence is reported UNSUPPORTED",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A05.4",
+   "mandatory": true,
+   "check": "W01 to W10: the frozen validator gives the registered outcome in the reviewer's environment",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A05.5",
+   "mandatory": true,
+   "check": "harness controls: a flipped verdict, an exchanged witness, a missing case and a case over its time limit are each reported, and none yields PASS",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A06.1",
+   "mandatory": true,
+   "check": "ltl3ba returns some automaton, when executed, for every formula handed to it by R1, R2 and R3 (its none branch reports .empty 0)",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A06.2",
+   "mandatory": true,
+   "check": "executed pruneApplicable equals the registered prediction on C01 to C25",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A06.3",
+   "mandatory": true,
+   "check": "interpreter and natively compiled driver give identical verdicts and witnesses on every case",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A06.4",
+   "mandatory": true,
+   "check": "every case terminates within its limit, recorded separately from the termination theorems",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "A06.5",
+   "mandatory": false,
+   "check": "leanchecker replays Lasso.ModelCheck and Lasso.Satisfiability; same kernel, so no independent-kernel claim. UNSUPPORTED if absent or over budget",
+   "status": "NOT_RUN"
+  }
+ ],
+ "anchors": [
+  {
+   "name": "ltl3ba_accepts",
+   "file": "Lasso/LTLtoTGBA/Pipeline.lean",
+   "lines": [
+    70,
+    71
+   ],
+   "sha256": "1a80eb90885d34418f73d006e746509b665509904cf2b8729fb25db35cce584a"
+  },
+  {
+   "name": "ltl3ba_isSome",
+   "file": "Lasso/LTLtoTGBA/Pipeline.lean",
+   "lines": [
+    52,
+    52
+   ],
+   "sha256": "871810ad28817f024b863ca03242106c47e94b0ec5930205e0d0b5d2b58d4aaa"
+  },
+  {
+   "name": "modelCheckFair_empty_unsat",
+   "file": "Lasso/ModelCheck.lean",
+   "lines": [
+    222,
+    227
+   ],
+   "sha256": "83261b421fe512a0f1a029b51ea23dde880607808983742fb1813401cf2d6e85"
+  },
+  {
+   "name": "modelCheckFair_nonEmpty_sat",
+   "file": "Lasso/ModelCheck.lean",
+   "lines": [
+    231,
+    241
+   ],
+   "sha256": "590e9d73a55f3964242b794decd067379092f2db79dcd5230c3a0ab584266065"
+  },
+  {
+   "name": "modelCheckFairRoutedOfStep_empty_unsat",
+   "file": "Lasso/ModelCheck.lean",
+   "lines": [
+    486,
+    491
+   ],
+   "sha256": "ac7307826575dc7426c479bb2ac293e9134c30d34eafc60c8a2c0719289b6f92"
+  },
+  {
+   "name": "modelCheckFairRoutedOfStep_nonEmpty_sat",
+   "file": "Lasso/ModelCheck.lean",
+   "lines": [
+    501,
+    510
+   ],
+   "sha256": "864fb94d150733e0f5fa381b2cbadf7cd82926d1f837d6425c3b0dd58031f53f"
+  },
+  {
+   "name": "tgbaPipeline_empty_unsat",
+   "file": "Lasso/Satisfiability.lean",
+   "lines": [
+    98,
+    99
+   ],
+   "sha256": "aaa2afe5841f7a176cf1b966b8244648b263b2cb4c8c275cb238a19d6af6237d"
+  },
+  {
+   "name": "tgbaPipeline_nonEmpty_sat",
+   "file": "Lasso/Satisfiability.lean",
+   "lines": [
+    80,
+    81
+   ],
+   "sha256": "c076ac864f5e82b463cd3b10d8249b460a55713b9facbe74b254b22165eb41c1"
+  },
+  {
+   "name": "modelCheckFairRoutedOfStep",
+   "file": "Lasso/ModelCheck.lean",
+   "lines": [
+    476,
+    480
+   ],
+   "sha256": "d3391697f3cc743aa50005fc7849f17e90430701de8abb655c7a33900c3d6143"
+  },
+  {
+   "name": "modelCheckFair",
+   "file": "Lasso/ModelCheck.lean",
+   "lines": [
+    216,
+    219
+   ],
+   "sha256": "d865ac7e085ac5f5f104ac11991b2c4f48f02d274f467696fe8baecde9ed7de7"
+  },
+  {
+   "name": "tgbaPipeline",
+   "file": "Lasso/Satisfiability.lean",
+   "lines": [
+    36,
+    43
+   ],
+   "sha256": "7f0a2edf55e31d77584d603365c38bebb5f165fc626bdd82a16581297ff71189"
+  },
+  {
+   "name": "modelCheckPruneSplit",
+   "file": "Lasso/Fairness/FairRouter.lean",
+   "lines": [
+    312,
+    326
+   ],
+   "sha256": "31aabdbd93b2a4a370a682eefa77363caf5c295e2730a7e96c9c531162d60047"
+  },
+  {
+   "name": "pruneApplicable",
+   "file": "Lasso/Fairness/FairPipeline.lean",
+   "lines": [
+    292,
+    293
+   ],
+   "sha256": "19704e25ba49f89b316985d1da44a9efe4ffaf3afe31479aa6e22ab779fdd46c"
+  },
+  {
+   "name": "regionsAvoid",
+   "file": "Lasso/Fairness/FairRouter.lean",
+   "lines": [
+    226,
+    227
+   ],
+   "sha256": "855e4cfcd40aa0c68eab6081dd305ae5c77fed928df9653b367c806fb211f3c8"
+  },
+  {
+   "name": "totalize",
+   "file": "Lasso/LabelledSys.lean",
+   "lines": [
+    72,
+    73
+   ],
+   "sha256": "3d1e2221f70c3597056374e1ce948183eba7360d49b8f82ac15b665688868179"
+  },
+  {
+   "name": "letter",
+   "file": "Lasso/LabelledSys.lean",
+   "lines": [
+    93,
+    94
+   ],
+   "sha256": "dae751d5e8ac97b96433aa36b569be4ff2cdf5a9a6b305b29653467ca0bf8db7"
+  },
+  {
+   "name": "toSpec",
+   "file": "Lasso/LabelledSys.lean",
+   "lines": [
+    157,
+    164
+   ],
+   "sha256": "139f1626ac161a20e33f8d1da2bf4e0fd40807c42a5035b122451ed75b22da76"
+  },
+  {
+   "name": "valuation",
+   "file": "Lasso/LabelledSys.lean",
+   "lines": [
+    167,
+    168
+   ],
+   "sha256": "c844311d69c5449c8b00e18f70903dd42fcc5b95c789496c25101d0ced5092ca"
+  },
+  {
+   "name": "StateOnly",
+   "file": "Lasso/LabelledSys.lean",
+   "lines": [
+    273,
+    275
+   ],
+   "sha256": "58474ea6da91d719cd7bdde280d4a777591ac783ad0377ea79b899602e493f72"
+  },
+  {
+   "name": "Formula.directSatisfies",
+   "file": "Lasso/LTL/Semantics.lean",
+   "lines": [
+    166,
+    181
+   ],
+   "sha256": "fcce0268220cfba54668ee27ed25404896e39613e5704ff8bf940af3ee7b7123"
+  },
+  {
+   "name": "NNF.satisfies",
+   "file": "Lasso/LTL/Semantics.lean",
+   "lines": [
+    98,
+    99
+   ],
+   "sha256": "8ac75a27382f938f4826bdfd68dfe26a3769de67714bf3b50ffd85c3d66f34eb"
+  },
+  {
+   "name": "NNF.toPred",
+   "file": "Lasso/LTL/Semantics.lean",
+   "lines": [
+    79,
+    88
+   ],
+   "sha256": "2b00908534656133e7a06a54a65df15e6ad2af6dfe613ffbcec993c47b7c773a"
+  },
+  {
+   "name": "FiniteReach",
+   "file": "Lasso/AbstractSpec/Reachability.lean",
+   "lines": [
+    205,
+    207
+   ],
+   "sha256": "6a30f8e0aba85affd70bb78cbd684a4262583f8ff03ae7ab6ce92b5d76b46eeb"
+  },
+  {
+   "name": "EmptinessResult",
+   "file": "Lasso/AbstractSpec/Reachability.lean",
+   "lines": [
+    40,
+    49
+   ],
+   "sha256": "9fe188288424c1e779f1fd05bc923193bdcc445839a47d735e0c95b374662a09"
+  },
+  {
+   "name": "lassoAt",
+   "file": "Lasso/AbstractSpec/Lasso.lean",
+   "lines": [
+    1142,
+    1143
+   ],
+   "sha256": "7fc0f146967509a3ccebdf3e90b5a0214f8af43805b053260c24f537758550a2"
+  },
+  {
+   "name": "#guard_axioms list",
+   "file": "LassoTests/PipelineTheorems.lean",
+   "lines": [
+    74,
+    84
+   ],
+   "sha256": "358ec134df79399ba3ad383800ba346eeb82f0cad13b77bf931f10f675a45b7e"
+  }
+ ]
+}
