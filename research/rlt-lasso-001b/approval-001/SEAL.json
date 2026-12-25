@@ -1,0 +1,20 @@
+{
+ "id": "RLT-LASSO-001B/seal",
+ "date": "2026-12-24",
+ "approved_by": "Dan Hawkley",
+ "status": "SEALED REGISTRATION",
+ "commit": "1fdda2a00078978960ebbdfbbf627149c007c2cc",
+ "directory": "research/rlt-lasso-001b",
+ "directory_tree": "225cc0a4c2e78a2dbd05c22a3f56a512de36e081",
+ "manifest_sha256": "502541984ee16d1e41b6b9e03f63f51c08240ef9952a02c0dddadfd9afc519ea",
+ "files": ["MANIFEST.sha256", "PROPOSED-REGISTRATION.md", "cases.py", "check_proposal.py", "proposal.json"],
+ "checks": 21,
+ "mandatory_checks": 20,
+ "execution_authorized": false,
+ "track_L": {"limits": "APPROVED: 10 GB, six hours, separate machine", "conditional_on": ["RLT-LASSO-001A accepted", "priority clearance", "separate execution authorization"]},
+ "track_V": {"status": "HELD with Veil", "possible_exception": "V01 to V08 only, after measured resource requirements and separate authorization", "authorized_now": "static resource assessment"},
+ "priority": "P2 / HOLD",
+ "dependency_assessment": {"A02.4": "UNRESOLVED", "L04": "UNRESOLVED"},
+ "observations_pending_evidence": ["O8", "O9"],
+ "previous_seals": ["e3ad87d28778af243e34c7e58725f96b48689f03", "10377e16ec02c5d2c8079988ec892fbb13945f91", "c67a66a22707db2c760334bbf3cafc41f5cadbd5"]
+}

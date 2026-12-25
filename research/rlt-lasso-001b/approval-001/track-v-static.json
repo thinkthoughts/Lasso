@@ -1,0 +1,240 @@
+{
+ "id": "RLT-LASSO-001B/track-v-static",
+ "date": "2026-12-24",
+ "veil": "3f76d54a8def7dbadf76db39d684e5b795f0da2d",
+ "method": "import closure by text scan of pinned sources; sizes from HTTP headers and by listing release archives as a stream; nothing built, installed, unpacked or kept",
+ "closures": {
+  "route layer (LivenessMC, Runtime)": {
+   "modules": 478,
+   "lines": 113236,
+   "by_package": {
+    "veil": [
+     27,
+     7391
+    ],
+    "batteries": [
+     187,
+     27055
+    ],
+    "aesop": [
+     132,
+     17314
+    ],
+    "Lasso": [
+     79,
+     52613
+    ],
+    "lentil": [
+     53,
+     8863
+    ]
+   },
+   "toolchain_roots": [
+    "Init",
+    "Lean",
+    "Std"
+   ]
+  },
+  "command (import Veil)": {
+   "modules": 878,
+   "lines": 233655,
+   "by_package": {
+    "veil": [
+     164,
+     46863
+    ],
+    "proofwidgets": [
+     27,
+     2552
+    ],
+    "lentil": [
+     53,
+     8863
+    ],
+    "batteries": [
+     187,
+     27055
+    ],
+    "aesop": [
+     132,
+     17314
+    ],
+    "smt": [
+     86,
+     15403
+    ],
+    "Qq": [
+     14,
+     2054
+    ],
+    "cvc5": [
+     6,
+     17041
+    ],
+    "auto": [
+     79,
+     35042
+    ],
+    "Loom": [
+     29,
+     5214
+    ],
+    "Lasso": [
+     80,
+     52673
+    ],
+    "VerifiedHAMT": [
+     21,
+     3581
+    ]
+   },
+   "toolchain_roots": [
+    "Init",
+    "Lean",
+    "Std"
+   ]
+  },
+  "command plus TrustAudit": {
+   "modules": 880,
+   "lines": 233794,
+   "by_package": {
+    "veil": [
+     166,
+     47002
+    ],
+    "Lasso": [
+     80,
+     52673
+    ],
+    "lentil": [
+     53,
+     8863
+    ],
+    "batteries": [
+     187,
+     27055
+    ],
+    "aesop": [
+     132,
+     17314
+    ],
+    "proofwidgets": [
+     27,
+     2552
+    ],
+    "smt": [
+     86,
+     15403
+    ],
+    "Qq": [
+     14,
+     2054
+    ],
+    "cvc5": [
+     6,
+     17041
+    ],
+    "auto": [
+     79,
+     35042
+    ],
+    "Loom": [
+     29,
+     5214
+    ],
+    "VerifiedHAMT": [
+     21,
+     3581
+    ]
+   },
+   "toolchain_roots": [
+    "Init",
+    "Lean",
+    "Std"
+   ]
+  },
+  "default Veil library (all submodules)": {
+   "modules": 880,
+   "lines": 233726,
+   "by_package": {
+    "veil": [
+     166,
+     46934
+    ],
+    "batteries": [
+     187,
+     27055
+    ],
+    "aesop": [
+     132,
+     17314
+    ],
+    "Loom": [
+     29,
+     5214
+    ],
+    "lentil": [
+     53,
+     8863
+    ],
+    "smt": [
+     86,
+     15403
+    ],
+    "Qq": [
+     14,
+     2054
+    ],
+    "cvc5": [
+     6,
+     17041
+    ],
+    "auto": [
+     79,
+     35042
+    ],
+    "proofwidgets": [
+     27,
+     2552
+    ],
+    "Lasso": [
+     80,
+     52673
+    ],
+    "VerifiedHAMT": [
+     21,
+     3581
+    ]
+   },
+   "toolchain_roots": [
+    "Init",
+    "Lean",
+    "Std"
+   ]
+  }
+ },
+ "download_bytes": {
+  "lean-4.36.0-linux.tar.zst": 607649028,
+  "cvc5-Linux-x86_64-static.zip": 31374619,
+  "zipperposition-bin-ubuntu-latest-4.12.x.exe.zip": 5164136
+ },
+ "unpacked_bytes": {
+  "lean-4.36.0-linux": 3216410722,
+  "cvc5-Linux-x86_64-static": 120433926,
+  "zipperposition": 16813944
+ },
+ "veil_v4.36.0_release_linux": {
+  "tag_commit": "d618dab314bf67d96f78e1ef226e9b2eb45f9080",
+  "compressed_bytes": 91506856,
+  "unpacked_bytes": 422008947,
+  "files": 2724
+ },
+ "unmeasured": [
+  "build time",
+  "peak memory",
+  "dependency build output",
+  "native objects and shared libraries",
+  "compiled-check binaries",
+  "evidence size"
+ ]
+}
