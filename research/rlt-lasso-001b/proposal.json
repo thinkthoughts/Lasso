@@ -1,0 +1,375 @@
+{
+ "id": "RLT-LASSO-001B",
+ "date": "2026-12-24",
+ "status": "PROPOSED",
+ "execution_authorized": false,
+ "pins": {
+  "lasso": "221eed6f68db435a6336282cb78134ffa5bc0e6b",
+  "veil": "3f76d54a8def7dbadf76db39d684e5b795f0da2d",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "registration_001A": "e3ad87d28778af243e34c7e58725f96b48689f03",
+  "amendment_001": "10377e16ec02c5d2c8079988ec892fbb13945f91"
+ },
+ "routes": {
+  "Rf": "modelCheckFairRoutedOfStep, called fair in Veil",
+  "Ri": "InternNat.checkFair, called interned in Veil"
+ },
+ "checks": [
+  {
+   "id": "L01",
+   "track": "L",
+   "mandatory": true,
+   "check": "identity, pins, isolation and unchanged source, as A01.1 to A01.3",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "L02",
+   "track": "L",
+   "mandatory": true,
+   "check": "elaborated types of the four InternNat theorems in `anchors`, compared with the reviewed source",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "L03",
+   "track": "L",
+   "mandatory": true,
+   "check": "axiom names of those four theorems are within propext, Classical.choice, Quot.sound; axiom statements compared as in A02.3",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "L04",
+   "track": "L",
+   "mandatory": false,
+   "check": "dependency assessment beyond axiom names; UNRESOLVED in advance, as A02.4",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "L05",
+   "track": "L",
+   "mandatory": true,
+   "check": "for the harness's systems, Lean proves FiniteReach and hsteps; lawful equality and hashing of the state type are shown, not assumed",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "L06",
+   "track": "L",
+   "mandatory": true,
+   "check": "Ri equals the reference on families E and P, on C01 to C24, V1 and N01 to N08",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "L07",
+   "track": "L",
+   "mandatory": true,
+   "check": "Ri and Rf give the same verdict on every case of L06 and on family B; explored counts are compared and reported, and a difference there is an observation",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "L08",
+   "track": "L",
+   "mandatory": true,
+   "check": "every NONEMPTY witness of Ri and of Rf is validated by the 001A reference, each on its own; the two witnesses may differ",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "L09",
+   "track": "L",
+   "mandatory": true,
+   "check": "the core's own outcome is read from checkNat: on prune-routed cases it is empty or found, never fallback; crossing-routed cases are counted apart, since both routes then run the crossing",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "L10",
+   "track": "L",
+   "mandatory": true,
+   "check": "interpreter and native executable agree for Ri and for Rf, verdict and witness",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "L11",
+   "track": "L",
+   "mandatory": true,
+   "check": "ltl3ba returns an automaton for every formula the interned route translates (its none branch reports empty 0)",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "L12",
+   "track": "L",
+   "mandatory": true,
+   "check": "negative controls K01 to K08",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "L13",
+   "track": "L",
+   "mandatory": true,
+   "check": "resource controls Q01 to Q04",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "V01",
+   "track": "V",
+   "mandatory": true,
+   "check": "default value of LivenessCheckConfig.route and of checkAllWithProgress, read from the elaborated environment",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "V02",
+   "track": "V",
+   "mandatory": true,
+   "check": "route recorded in the result's timing field for: no option, (route := .fair), (route := .interned); interpreted and compiled",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "V03",
+   "track": "V",
+   "mandatory": true,
+   "check": "documentation inventory: every place that names a default route, with the value it names, against V01 and V02",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "V04",
+   "track": "V",
+   "mandatory": true,
+   "check": "both routes selected explicitly on scratch Veil modules: same verdict; each lasso validated against an independently written copy of the transition system",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "V05",
+   "track": "V",
+   "mandatory": true,
+   "check": "elaborated types, premises and axiom names of checkFair and checkFairInterned theorems, checkRoute_fair and checkRoute_interned",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "V06",
+   "track": "V",
+   "mandatory": true,
+   "check": "the finite-reachability premise at the command: which routes require a certificate, and what a verdict claims when none is asked for",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "V07",
+   "track": "V",
+   "mandatory": true,
+   "check": "upstream VeilTest.TrustAudit reproduced, with its excluded name prefixes listed as part of the trust boundary",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "V08",
+   "track": "V",
+   "mandatory": true,
+   "check": "harness control: a result whose recorded route differs from the requested one is reported",
+   "status": "NOT_RUN"
+  }
+ ],
+ "negative_controls": [
+  {
+   "id": "K01",
+   "setup": "one route's verdict flipped in the records",
+   "expected": "reported by L07"
+  },
+  {
+   "id": "K02",
+   "setup": "a lasso of ids in place of states, X02",
+   "expected": "INVALID:initial"
+  },
+  {
+   "id": "K03",
+   "setup": "the witness of one case attached to another",
+   "expected": "reported by L08"
+  },
+  {
+   "id": "K04",
+   "setup": "a core outcome of fallback in the records",
+   "expected": "reported by L09"
+  },
+  {
+   "id": "K05",
+   "setup": "C25, edge atoms undeclared, on Ri and Rf",
+   "expected": "verdict NONEMPTY; witness OUTSIDE_PREMISE"
+  },
+  {
+   "id": "K06",
+   "setup": "state type whose equal values may hash differently",
+   "expected": "OUTSIDE_PREMISE; result recorded and left out of every count"
+  },
+  {
+   "id": "K07",
+   "setup": "a theorem on sorry and one on an added axiom",
+   "expected": "both flagged by L03"
+  },
+  {
+   "id": "K08",
+   "setup": "a case missing from one route's records",
+   "expected": "incomplete, never PASS"
+  }
+ ],
+ "resource_controls": [
+  {
+   "id": "Q01",
+   "setup": "unbounded system n to n+1, property G !p with p nowhere",
+   "expected": "TIMEOUT or BLOCKED (memory limit) on both routes and both evaluators; any verdict is a major finding"
+  },
+  {
+   "id": "Q02",
+   "setup": "stub that sleeps past the case limit",
+   "expected": "TIMEOUT"
+  },
+  {
+   "id": "Q03",
+   "setup": "stub that allocates past the memory limit",
+   "expected": "BLOCKED (memory limit)"
+  },
+  {
+   "id": "Q04",
+   "setup": "stub that exits 0 with no result line",
+   "expected": "BLOCKED"
+  }
+ ],
+ "budget": {
+  "track_L": "PROPOSED: same limits as 001A, as a separate run",
+  "track_V": "UNMEASURED; sizing needs its own approval"
+ },
+ "anchors": {
+  "lasso": [
+   {
+    "name": "InternNat.checkFair",
+    "file": "Lasso/InternNat/Check.lean",
+    "lines": [
+     356,
+     369
+    ],
+    "sha256": "589360f30ac3d8cebdf26a31358d26df6ff68324ea8b097687e9f5785b01c03b"
+   },
+   {
+    "name": "InternNat.checkNat",
+    "file": "Lasso/InternNat/Check.lean",
+    "lines": [
+     291,
+     293
+    ],
+    "sha256": "5eecaaa7eb6eda5225f1cfeb17e76b14550d0f9aa159181744b1c735467419e6"
+   },
+   {
+    "name": "InternNat.checkSplit",
+    "file": "Lasso/InternNat/Check.lean",
+    "lines": [
+     233,
+     268
+    ],
+    "sha256": "3a6500ef4759c11fbf0f719edbd2883ec11997274ab7dcfeb598887001b50130"
+   },
+   {
+    "name": "InternNat.checkFair_empty_unsat",
+    "file": "Lasso/InternNat/Correct.lean",
+    "lines": [
+     456,
+     461
+    ],
+    "sha256": "ddeaba4510ec6a17b7ccb8a5b7d2f33b8a14a546f114ded1110abe9885ac5052"
+   },
+   {
+    "name": "InternNat.checkFair_nonEmpty_sat",
+    "file": "Lasso/InternNat/Correct.lean",
+    "lines": [
+     492,
+     501
+    ],
+    "sha256": "efd957f9287e66c37707841fe7fc0ea72ba35b2c748aced9c278a36923b1e29b"
+   },
+   {
+    "name": "InternNat.check_empty_unsat",
+    "file": "Lasso/InternNat/Correct.lean",
+    "lines": [
+     313,
+     319
+    ],
+    "sha256": "6c996feee85a10c23e75cd8c03b501b1819acb490e26679c4c660ad69838b893"
+   },
+   {
+    "name": "InternNat.check_found",
+    "file": "Lasso/InternNat/Correct.lean",
+    "lines": [
+     387,
+     394
+    ],
+    "sha256": "6c3376cb5d25f514cee20229d84c3d111bdf8b860c86dc486b2cd457ad50ad37"
+   }
+  ],
+  "veil": [
+   {
+    "name": "command default",
+    "file": "Veil/Frontend/DSL/Module/Elaborators/Core.lean",
+    "lines": [
+     548,
+     551
+    ],
+    "sha256": "45053cd99a93074943a0cbd299a5035dd0b70b813e8372a96b6f30e68aed9d3c"
+   },
+   {
+    "name": "runtime default",
+    "file": "Veil/Core/Tools/LivenessMC/Runtime.lean",
+    "lines": [
+     37,
+     39
+    ],
+    "sha256": "fc3d4a462e2a8c8f04d01e97ff66adddc1f455e5d927dce613d410772bd52daa"
+   },
+   {
+    "name": "command documentation",
+    "file": "Veil/Frontend/DSL/Module/Syntax.lean",
+    "lines": [
+     555,
+     556
+    ],
+    "sha256": "626a2259dcf3319c00f371f1940a299a2fc5c64bdeef2288a5f843319ec30d17"
+   },
+   {
+    "name": "route table",
+    "file": "Veil/Core/Tools/LivenessMC/LivenessMC.lean",
+    "lines": [
+     277,
+     284
+    ],
+    "sha256": "68ffee6eb2c21008474f64cd7b47b0ecce1daa5d4a7a75c62985b43446241c97"
+   },
+   {
+    "name": "comment on checkFair",
+    "file": "Veil/Core/Tools/LivenessMC/LivenessMC.lean",
+    "lines": [
+     227,
+     233
+    ],
+    "sha256": "8123c3ede8dd437bc208369a13376c3d5b722e37ae4507a3182e84dfe9249db6"
+   },
+   {
+    "name": "interned route",
+    "file": "Veil/Core/Tools/LivenessMC/LivenessMC.lean",
+    "lines": [
+     291,
+     297
+    ],
+    "sha256": "0bb9a6d3c8ef53702f304adbe77ff24c27682781fbd1272d110e3057cc0460b3"
+   },
+   {
+    "name": "Route type",
+    "file": "Veil/Core/Tools/LivenessMC/LivenessMC.lean",
+    "lines": [
+     336,
+     344
+    ],
+    "sha256": "8bbda29611a34513e16ba80a3e68fb9ec3a0904f856565522d9a3cc1d8955c12"
+   },
+   {
+    "name": "dispatch",
+    "file": "Veil/Core/Tools/LivenessMC/LivenessMC.lean",
+    "lines": [
+     410,
+     432
+    ],
+    "sha256": "8a4753578073ed9819300feba2c80bee1c7c51d2c60dd3d862aeece63a964210"
+   }
+  ]
+ }
+}
