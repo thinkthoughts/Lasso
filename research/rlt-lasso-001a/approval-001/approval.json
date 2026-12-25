@@ -1,0 +1,29 @@
+{
+ "id": "RLT-LASSO-001A/approval-001",
+ "date": "2026-12-24",
+ "approved_by": "Dan Hawkley",
+ "approves": "10377e16ec02c5d2c8079988ec892fbb13945f91",
+ "registration": "e3ad87d28778af243e34c7e58725f96b48689f03",
+ "execution_authorized": false,
+ "deferred_to_001B": "Lasso.InternNat.checkFair",
+ "001B_required_before": "any combined Lasso-Veil acceptance claim",
+ "O8": "paper-documentation-implementation correspondence observation; a correctness defect is not established",
+ "limits": {
+  "storage_gb": 10,
+  "storage_scope": "aggregate incremental: toolchain, dependencies, caches and evidence",
+  "elapsed_s": 21600,
+  "elapsed_scope": "first download to sealed evidence, both evaluators included",
+  "machine": "separate machine, to be named before the run"
+ },
+ "paper_archive": {
+  "place": "Dan's Mac, ~/rlt-archive/rlt-lasso-001a-paper/",
+  "sha256": "8fa8386c908571004f0fd180ed242a3c7df3f19972db49f3a88e948681054572",
+  "retrieval_json_sha256": "e7b1b2e15bd05c1e4747f873754fe5cc9b3b84cd61214c0ff98e86b16a49f397",
+  "headers_sha256": "832933e488cdd1ac8561dbab28f166f96fdb45606abd77379e265307795913c4",
+  "verified_there": "2026-12-25T06:54:19Z",
+  "copies": 1
+ },
+ "dependency_assessment_A02_4": "UNRESOLVED",
+ "checks_001A": "26 NOT_RUN",
+ "priority": "P2 / HOLD"
+}
