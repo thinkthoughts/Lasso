@@ -1,0 +1,38 @@
+{
+ "id": "RLT-LASSO-001A/amendment-001",
+ "date": "2026-12-24",
+ "amends": "e3ad87d28778af243e34c7e58725f96b48689f03",
+ "status": "PROPOSED FOR REVIEW",
+ "execution_authorized": false,
+ "checks_status": "NOT_RUN",
+ "changed_expectations": [],
+ "paper": {
+  "url": "https://verse-lab.org/papers/lasso.pdf",
+  "sha256": "8fa8386c908571004f0fd180ed242a3c7df3f19972db49f3a88e948681054572",
+  "bytes": 635812,
+  "pages": 24,
+  "pdf_creation_date": "2026-12-23T20:51:48-07:00",
+  "server_last_modified": "2026-12-24T09:06:09Z",
+  "retrieved": "2026-12-25T06:33:10Z"
+ },
+ "deferred_to_001B": ["Lasso.InternNat.checkFair", "Lasso.InternNat.checkFair_empty_unsat", "Lasso.InternNat.checkFair_nonEmpty_sat"],
+ "resources": {
+  "approval": "CONDITIONAL (Dan Hawkley, 2026-12-24)",
+  "workspace_gb": 10,
+  "total_timeout_s": 21600,
+  "machine": "separate machine; identity recorded before the run",
+  "limits_kept_as_proposed": ["min_memory_gib", "recommended_memory_gib", "build_timeout_s", "case_timeout_s", "cases_total_timeout_s", "concurrent_builds"]
+ },
+ "dependency_assessment": "UNRESOLVED",
+ "justifications": {
+  "T02": {"basis": "COMPLETE", "by_hand": "ff holds at no position of any word."},
+  "T04": {"basis": "COMPLETE", "by_hand": "FG !a gives a point after which a never holds; GF a requires a after every point."},
+  "T05": {"basis": "COMPLETE", "by_hand": "G a requires a everywhere; F !a requires a position without it."},
+  "T07": {"basis": "U_NEEDS_GOAL", "by_hand": "a U b holds only if b holds at some position; G !b excludes every position."},
+  "T09": {"basis": "R_HOLDS_NOW", "by_hand": "Release at position 0 requires b there, since no earlier position can release it; the other conjunct requires !b there."},
+  "T10": {"basis": "NEXT_SHIFT", "by_hand": "Both conjuncts speak about position 1, which cannot have a and lack a."},
+  "T12": {"basis": "COMPLETE", "by_hand": "G a gives a at and after every point, hence GF a, so the implication holds on every word."},
+  "C21": {"basis": "SINGLE_RUN", "by_hand": "The only run is 0, 1, 2, 2, ...: q holds at 0, and p and q hold at 1."},
+  "C22": {"basis": "SINGLE_RUN", "by_hand": "On the same run q holds at 0 and 1, and p at 1 releases every later position."}
+ }
+}
